@@ -4,6 +4,7 @@ import projMirage from "./assets/proj-mirage.png";
 // import projCheating from "./assets/proj-cheating.jpg";
 import projCheating from "./assets/proj-cheating.gif";
 import projProctoring from "./assets/proj-proctoring.png";
+import projAgenticRAG from "./assets/proj-agentic-RAG.png";
 
 export const phases = [
   { no: "01", name: "Requirements & Analysis", ind: { y: 3, l: 2 }, aca: { y: 5, l: 3 },
@@ -38,6 +39,13 @@ export const lensButtons = [
 ];
 
 export const projects = [
+  { cats:["ai","product"], title:"How can retail staff query their own review, product and policy data in natural language, with every answer grounded, cited and access-controlled?", year:"2026", status:{t:"In development",k:"amber"}, image:projAgenticRAG,
+    blurb:"An enterprise agentic-RAG copilot over a retailer's own data. A router agent picks the right tool per question, retrieval runs inside the user's access scope, and a composer returns one answer where every claim is cited.",
+    problem:"Enterprise teams sit on large review and policy corpora but cannot query them safely in plain language: a generic chatbot invents facts, ignores who is allowed to see what, and leaves no trail of why it answered.",
+    approach:"Built as an orchestrated multi-agent system, where a planner, developer, tester and documenter ship one module at a time behind human approval gates. At runtime a router sends each question to a SQL agent, a review-RAG or a policy-docs RAG; hybrid retrieval fuses vector and keyword results (reciprocal-rank fusion, optional rerank) and a role-to-scope access policy is enforced before the LLM. A citation-enforcing composer blocks any uncited claim, and every turn is audited (intent, sources, tokens, cost, latency). Built on the real Amazon Reviews 2023 corpus across 15 categories via a medallion ETL; runs fully local at $0 with a one-flag switch to Azure.",
+    outcome:"Currently in progress. Eight of nine modules are built and tested; documentation and cloud deployment are the remaining steps.",
+    tags:["Agentic RAG","Multi-agent Orchestration","Hybrid Retrieval","FastAPI","pgvector"],
+    links:{ source:"https://github.com/svdpmukherjee/retail-intelligence-copilot" } },
   { cats:["ai","research","product"], title:"How can we calibrate and validate AI-personas to simulate organizational phishing behavior at scale?", year:"2026", status:{t:"In development",k:"amber"}, image:projMirage,
     blurb:"Set of calibrated AI personas a security team can phish instead of employees. The solution lies at the intersection of social engineering, AI and behavioral science.",
     problem:"Phishing real staff to test them is slow, legally contested and spends trust, and susceptibility drops with repeated exposure, so the measurement degrades the thing it measures.",
@@ -92,7 +100,7 @@ export const languages = [
   { ll: "Bengali", lv: "Native", w: 100 },
 ];
 
-export const roles = ["Product development", "Business analysis", "Applied AI"];
+export const roles = ["Product development", "System design", "Applied AI"];
 export const quotes = [
   { t: "Understand what people need, build the thing, then measure whether it worked.", a: "How I work" },
   { t: "The hard part is not can we build it, but is it worth building.", a: "Principle" },
