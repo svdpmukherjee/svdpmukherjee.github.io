@@ -28,9 +28,13 @@ function Timeline({ rows }) {
           <div className="when">{r.when}</div>
           <div className="what">{r.what}</div>
           <div className="where">{r.where}</div>
-          {r.award && (
+          {r.award && (r.awardUrl ? (
+            <a className="award" href={r.awardUrl} target="_blank" rel="noopener noreferrer" title={`${r.award} (University of Luxembourg news)`}>
+              <AwardIcon />{r.award}<span className="aw-go">Read the feature ↗</span>
+            </a>
+          ) : (
             <div className="award" title={r.award}><AwardIcon />{r.award}</div>
-          )}
+          ))}
         </div>
       ))}
     </div>

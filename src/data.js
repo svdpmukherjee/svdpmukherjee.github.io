@@ -70,6 +70,8 @@ export const projects = [
 ];
 export const projectFilters = [["all","All"],["ai","Applied AI"],["product","Product Development"]];
 
+export const THESIS_AWARD_URL = "https://www.uni.lu/research-en/news/excellent-doctoral-thesis-award-2026/#doctoral-programme-in-psychology";
+
 export const expInd = [
   { when: "2021 Apr - Sep", what: "Data Analyst", where: "Sterlite EdIndia Foundation, India" },
   { when: "2016 Jan - Oct", what: "UX Research Intern", where: "Signify (Philips Lighting), Netherlands" },
@@ -77,7 +79,7 @@ export const expInd = [
 ];
 export const expAca = [
   { when: "2026 Jan - Sep", what: "Postdoctoral Researcher", where: "SnT, University of Luxembourg" },
-  { when: "2021 – 2025", what: "Doctoral Researcher", where: "SnT & FHSE, University of Luxembourg", award: "Excellent PhD Thesis Award" },
+  { when: "2021 – 2025", what: "Doctoral Researcher", where: "SnT & FHSE, University of Luxembourg", award: "Excellent PhD Thesis Award", awardUrl: THESIS_AWARD_URL },
   { when: "2014 – 2016", what: "M.Sc., Human-Technology Interaction", where: "Eindhoven University of Technology, NL", award: "ALSP Scholarship holder" },
   { when: "2007 – 2011", what: "B.Tech, Information Technology", where: "Heritage Institute of Technology, India" },
 ];

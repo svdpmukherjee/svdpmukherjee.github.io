@@ -294,6 +294,33 @@
   .tl-item .what { font-weight: 600; font-size: 13.5px; margin-top: .1rem; } .tl-item .where { font-size: 12.5px; color: var(--muted); }
   .tl-item .award { display: inline-flex; align-items: center; gap: .32rem; margin-top: .3rem; font-size: 11.5px; font-weight: 600; color: var(--emerald); background: color-mix(in srgb, var(--emerald) 12%, transparent); border: 1px solid color-mix(in srgb, var(--emerald) 28%, transparent); border-radius: 999px; padding: .12rem .5rem .12rem .4rem; }
   .tl-item .award .aw-ic { flex: none; color: #f59e0b; }
+  .tl-item a.award { text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s; }
+  .tl-item a.award:hover { background: color-mix(in srgb, var(--emerald) 22%, transparent); border-color: color-mix(in srgb, var(--emerald) 45%, transparent); }
+  .tl-item a.award .aw-go { margin-left: .2rem; padding-left: .45rem; border-left: 1px solid color-mix(in srgb, var(--emerald) 35%, transparent); text-decoration: underline; text-underline-offset: 2px; }
+  /* Hero announcement pill linking to the thesis-award news page */
+  .news-pill { --gold: #f59e0b; display: inline-flex; align-items: center; flex-wrap: wrap; gap: .25rem .6rem; max-width: 100%; margin-bottom: 1rem; padding: .3rem .8rem .3rem .3rem; border-radius: 999px; font-size: 12.5px; line-height: 1.35; color: var(--fg); text-decoration: none; background: color-mix(in srgb, var(--gold) 9%, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 40%, transparent); transition: border-color .2s, background .2s, transform .2s; }
+  .news-pill:hover { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 16%, var(--card)); transform: translateY(-1px); }
+  .news-pill .np-tag { display: inline-flex; align-items: center; gap: .3rem; padding: .18rem .55rem; border-radius: 999px; background: var(--gold); color: #1a1206; font-family: var(--ff-mono); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .news-pill .np-tag .ping::before, .news-pill .np-tag .ping::after { background: #1a1206; }
+  .news-pill .np-date { font-family: var(--ff-mono); font-size: 11px; color: var(--muted); }
+  .news-pill .np-text { font-weight: 500; }
+  .news-pill .np-go { font-weight: 600; color: var(--gold); white-space: nowrap; }
+  .news-pill .np-go span { display: inline-block; transition: transform .2s; }
+  .news-pill:hover .np-go span { transform: translateX(3px); }
+  /* Narrow screens: a wrapped full pill looks distorted, so stack it as a small card */
+  @media (max-width: 639px) {
+    .news-pill { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "tag date" "text text" "go go"; align-items: center; gap: .45rem .6rem; width: 100%; padding: .65rem .8rem .7rem; border-radius: 12px; }
+    .news-pill .np-tag { grid-area: tag; justify-self: start; }
+    .news-pill .np-date { grid-area: date; justify-self: end; }
+    .news-pill .np-text { grid-area: text; font-size: 13.5px; }
+    .news-pill .np-go { grid-area: go; font-size: 12.5px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .news-pill { animation: npglow 2.6s ease-out 3; }
+    @keyframes npglow { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, #f59e0b 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 10px transparent; } }
+  }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .news-pill .np-go { color: #b45309; } }
+  :root[data-theme="light"] .news-pill .np-go { color: #b45309; }
 
   /* teaching */
   .teach { display: grid; grid-template-columns: 1fr; gap: .9rem; }

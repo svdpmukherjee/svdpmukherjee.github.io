@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Col } from "./Layout";
-import { roles } from "../data";
+import { roles, THESIS_AWARD_URL } from "../data";
 import cover from "../assets/cover_photo.png";
 import suvo1 from "../assets/suvo1.jpg";
-import suvo2 from "../assets/suvo2.jpg";
+import suvo3 from "../assets/suvo2.jpg";
+import suvo2 from "../assets/suvo3.png";
+
+const PHOTOS = [suvo1, suvo2, suvo3];
 
 export default function Hero() {
   const [roleIdx, setRoleIdx] = useState(0);
@@ -24,7 +27,7 @@ export default function Hero() {
   useEffect(() => {
     const el = beamRef.current;
     if (!el) return;
-    const onPass = () => setPhoto((p) => 1 - p);
+    const onPass = () => setPhoto((p) => (p + 1) % PHOTOS.length);
     el.addEventListener("animationiteration", onPass);
     return () => el.removeEventListener("animationiteration", onPass);
   }, []);
@@ -42,8 +45,9 @@ export default function Hero() {
         <div className="idrow">
           <div className="idmain">
             <div className="avatar">
-              <img className={photo === 0 ? "on" : ""} src={suvo1} alt="Suvadeep Mukherjee" />
-              <img className={photo === 1 ? "on" : ""} src={suvo2} alt="Suvadeep Mukherjee" />
+              {PHOTOS.map((src, i) => (
+                <img key={i} className={photo === i ? "on" : ""} src={src} alt="Suvadeep Mukherjee" />
+              ))}
               <div className="scan" style={{ zIndex: 2 }} /><div className="beam" ref={beamRef} style={{ zIndex: 2 }} />
             </div>
             <div>
@@ -66,6 +70,15 @@ export default function Hero() {
       </Col>
 
       <Col className="pad" style={{ paddingTop: ".2rem" }}>
+        <a className="news-pill" href={THESIS_AWARD_URL} target="_blank" rel="noopener noreferrer">
+          <span className="np-tag">
+            <span className="ping sm" aria-hidden="true" />
+            Recent update
+          </span>
+          <time className="np-date" dateTime="2026-12-04">4.12.2026</time>
+          <span className="np-text">Excellent Doctoral Thesis Award 2026, University of Luxembourg</span>
+          <span className="np-go">Read the feature <span aria-hidden="true">→</span></span>
+        </a>
         <p className="tagline">I design, build and evaluate <em>technical solutions, end to end</em> - grounded in user needs and guided by business goals.</p>
         {/* <p className="lede">I began in enterprise software engineering and moved into applied research. Across both, the work is the same: understand what people actually need, <b>shape the process</b>, <b>build the software</b>, and <b>measure whether it worked</b>.</p> */}
         <div className="cta-row">
